@@ -9,6 +9,7 @@ O romance completo de Júlio Verne em português, em livro interativo.
 | [Ler on-line](https://mjrovai.github.io/A-Ilha-Misteriosa/ler/) | Os 62 capítulos com as gravuras de Jules Férat. Em 77 delas, um toque põe a cena em movimento. O leitor guarda onde você parou |
 | [Mapa da ilha Lincoln](https://mjrovai.github.io/A-Ilha-Misteriosa/mapa/) | A carta da edição original, com 17 lugares, o que aconteceu em cada um e o capítulo. Mostra só até onde você já leu |
 | [Laboratório de Cyrus Smith](https://mjrovai.github.io/A-Ilha-Misteriosa/laboratorio/) | Seis experiências do livro: lente de água, altura da muralha, longitude pelo relógio, grão de trigo, eletrólise e telégrafo |
+| [Quadrinhos](https://mjrovai.github.io/A-Ilha-Misteriosa/quadrinhos/) | *O Príncipe que Virou Capitão Nemo*: a vida de Nemo em doze páginas, em adaptação livre, com a lista do que muda em relação ao livro |
 | [Filme](https://youtu.be/lp0FpZL0_3A) | O livro inteiro em 20 minutos, com legendas em português, inglês e espanhol |
 | [EPUB](downloads/A-Ilha-Misteriosa.epub) · [PDF](downloads/A-Ilha-Misteriosa.pdf) · [Markdown](downloads/A-Ilha-Misteriosa.md) | O livro para baixar |
 
@@ -29,6 +30,7 @@ The Kingston text is not covered by this repository's license. It is distributed
 - **Texto original:** *L'Île mystérieuse*, 1874, do [Wikisource francês](https://fr.wikisource.org/wiki/L%E2%80%99%C3%8Ele_myst%C3%A9rieuse).
 - **Gravuras:** Jules Férat, gravadas por Barbant (domínio público, via Wikimedia Commons).
 - **Tradução, site, mapa e experiências:** gerados pelo Claude Opus 5.6, da Anthropic, sob a direção de Marcelo Rovai.
+- **Quadrinhos:** gerados pelo Gemini Notebook, do Google, sob a direção de Marcelo Rovai; correções de texto (`fonte/quadrinhos_textos.py`) e página de leitura pelo Claude Opus 5.6.
 - **Movimento das gravuras:** gerado localmente com o modelo LTX-2.5. Alguns detalhes diferem do desenho original.
 - **Filme:** gerado pelo Claude Opus 5.6 sob a direção de Marcelo Rovai, com a voz dele clonada no OmniVoice. A voz do MJRoBot também é sintética.
 

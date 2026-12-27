@@ -52,6 +52,7 @@ def corpo(c, modo):
             if modo == 'web' and c['cod'] == '1-01' and 'E ao mar com a barquinha' in p: out.append(viva('003', 'a barquinha cai no mar'))
     assert not falta, (c['cod'], falta)
     if c['cod'] == '1-11' and modo == 'web': out.append('<div class="convite"><p>A ilha agora tem nome. Veja no mapa os lugares que os colonos acabam de batizar.</p><a class="btn cheio" href="../mapa/">Abrir o mapa da ilha</a></div>')
+    if c['cod'] == '3-16' and modo == 'web': out.append('<div class="convite"><p>Veja também esta história em quadrinhos, numa adaptação livre em doze páginas.</p><a class="btn cheio" href="../quadrinhos/">Ler os quadrinhos</a></div>')
     return '\n'.join(out) + (('<hr/>' if modo == 'epub' else '') + '<div class="notas">' + ''.join(notas) + '</div>' if notas else '')
 
 def pagina(titulo, desc, conteudo, base, css, attrs='', js='', caminho='', lang='pt-BR', par=None):
@@ -111,6 +112,8 @@ for pg, css, js, pt, en in (('index', ['casa'], ['ler'], '', 'en/'), ('mapa', ['
         scripts = [j + '.en' if j in ('labs', 'mapa') else j for j in js if j != 'ler'] if E else js
         if dest: os.makedirs(dest, exist_ok=True)
         open(f'{dest}index.html', 'w', encoding='utf-8').write(pagina(tit, desc, h, '../' * dest.count('/'), css, js=scripts, caminho=dest, lang=lang, par=(pt, en)))
+tit, desc, h = open('fonte/paginas/quadrinhos.html', encoding='utf-8').read().split('\n', 2)   # só em português
+open('quadrinhos/index.html', 'w', encoding='utf-8').write(pagina(tit, desc, h, '../', ['casa'], caminho='quadrinhos/').replace('img/social.jpg', 'quadrinhos/img/capa.jpg'))
 faltam = [n for n in FILME if 'ferat' + n not in usadas]; assert not faltam, faltam
 print('site:', len(caps), 'capítulos,', len(usadas), 'imagens')
 if '--livros' not in sys.argv: sys.exit()
