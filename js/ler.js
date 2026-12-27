@@ -3,6 +3,8 @@
   let corpo = L.get('corpo', 20); const pinta = () => { R.style.setProperty('--corpo', corpo + 'px'); R.dataset.tema = L.get('tema', 'papel'); }; pinta();
   const $ = s => document.querySelector(s), cap = document.body.dataset.cap;
   document.addEventListener('click', e => {
+    const d = e.target.closest('.desvio-n'), p0 = d && d.closest('p');   // nota da edição em inglês: abre logo abaixo do parágrafo
+    if (p0) { e.preventDefault(); const ja = document.querySelector(`.nota-aqui[data-de="${d.id}"]`); d.setAttribute('aria-expanded', !ja); if (ja) return ja.remove(); const n = document.createElement('div'); n.className = 'nota-aqui'; n.dataset.de = d.id; n.setAttribute('role', 'note'); n.innerHTML = document.querySelector(d.getAttribute('href')).querySelector('.corpo-n').innerHTML; p0.after(n); return; }
     const b = e.target.closest('[data-faz]'); if (!b) return;
     if (b.dataset.faz === 'maior' || b.dataset.faz === 'menor') { corpo = Math.min(28, Math.max(16, corpo + (b.dataset.faz === 'maior' ? 2 : -2))); L.set('corpo', corpo); pinta(); }
     if (b.dataset.faz === 'tema') { L.set('tema', R.dataset.tema === 'noite' ? 'papel' : 'noite'); pinta(); }

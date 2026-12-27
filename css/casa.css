@@ -2,9 +2,10 @@ html{background:#101a15;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;font-family:'EB Garamond',Georgia,serif;font-size:20px;line-height:1.55;color:var(--claro);background:var(--mata)}
 a{color:var(--ouro2)}h1,h2,h3{color:var(--ouro2);margin:0}
+.linguas{display:flex;justify-content:space-between;gap:1em}.linguas a:last-child{margin-left:auto}
 .wrap{max-width:1100px;margin:0 auto;padding:0 22px}
 .topo{padding:16px 0;font-size:16px}.topo a{text-decoration:none;display:inline-block;padding:4px 0}
-.hero{display:grid;grid-template-columns:1fr minmax(230px,350px);gap:56px;align-items:center;padding:60px 0 66px}
+.hero{display:grid;grid-template-columns:1fr minmax(230px,350px);gap:56px;align-items:center;padding:36px 0 66px}
 .hero img{width:100%;height:auto;display:block;box-shadow:0 20px 50px rgba(0,0,0,.5)}
 .hero h1{font-size:clamp(2.3rem,6vw,4rem);line-height:1.08;margin:.15em 0 .35em}
 .hero .autor{font-size:1.15em;color:var(--ouro)}

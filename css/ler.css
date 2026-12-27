@@ -37,3 +37,12 @@ sup a,.ref{font-size:.72em;vertical-align:super;line-height:0;text-decoration:no
 .sumario li.lido b::after{content:" ✓"}
 @media(max-width:640px){body{font-size:calc(var(--corpo,20px) - 1px)}main{padding:1.7em 19px 3em}.barra{padding:5px 4px;gap:0}.barra a,.barra button{padding:9px 8px}.barra .onde{font-size:14px}.texto p{text-align:left}}
 @media print{.barra,.vida,.passo,.lab,.convite{display:none}main{box-shadow:none}}
+
+/* edição em inglês: trechos em que a versão de 1875 se afasta de Verne */
+mark.desvio{background:none;color:inherit;text-decoration:underline;text-decoration-color:var(--link);text-decoration-style:dotted;text-decoration-thickness:2px;text-underline-offset:.2em}
+.desvio-n{display:inline-block;font-size:.68em;line-height:1;vertical-align:.35em;text-decoration:none;border:1px solid currentColor;border-radius:9px;padding:.18em .5em;margin:0 .15em;text-indent:0}
+.nota-aqui{border-left:3px solid var(--ouro);background:rgba(170,120,50,.12);padding:.6em .9em;margin:.6em 0 .9em;font-size:.9em}
+.nota-aqui b,.corpo-n b{color:var(--titulo)}
+.aviso{border:1px solid var(--linha);border-radius:4px;padding:.9em 1.1em;margin:0 0 2em;font-size:.9em}.aviso p{margin:0 0 .5em}.aviso p:last-child{margin:0}
+.erros h2{font-size:1.1em;color:var(--titulo);margin:2.2em 0 .6em}.erros table{width:100%;border-collapse:collapse;font-size:.9em}.erros th,.erros td{text-align:left;vertical-align:top;padding:.55em .6em .55em 0;border-top:1px solid var(--linha)}.erros th{font-weight:600;color:var(--titulo)}
+.erros li{margin:.5em 0}.compara{margin:1.2em 0;border-top:1px solid var(--linha);padding-top:.9em}.compara p{margin:.25em 0}.compara .r{font-size:.82em;color:var(--titulo);font-weight:600;display:block}

@@ -54,9 +54,10 @@ def corpo(c, modo):
     if c['cod'] == '1-11' and modo == 'web': out.append('<div class="convite"><p>A ilha agora tem nome. Veja no mapa os lugares que os colonos acabam de batizar.</p><a class="btn cheio" href="../mapa/">Abrir o mapa da ilha</a></div>')
     return '\n'.join(out) + (('<hr/>' if modo == 'epub' else '') + '<div class="notas">' + ''.join(notas) + '</div>' if notas else '')
 
-def pagina(titulo, desc, conteudo, base, css, attrs='', js='', caminho=''):
+def pagina(titulo, desc, conteudo, base, css, attrs='', js='', caminho='', lang='pt-BR', par=None):
+    alt = '' if par is None else ''.join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{u}">' + chr(10) for l, u in zip(('pt-BR', 'en'), par))
     return f'''<!doctype html>
-<html lang="pt-BR">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -64,10 +65,10 @@ def pagina(titulo, desc, conteudo, base, css, attrs='', js='', caminho=''):
 <meta name="description" content="{escape(desc)}">
 <meta property="og:title" content="{escape(titulo)}">
 <meta property="og:description" content="{escape(desc)}">
-<meta property="og:image" content="{SITE}img/social.jpg">
+<meta property="og:image" content="{SITE}img/social{"-en" if lang == "en" else ""}.jpg">
 <meta property="og:url" content="{SITE}{caminho}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{base}img/icone.png">
+{alt}<link rel="icon" href="{base}img/icone.png">
 <link rel="stylesheet" href="{base}css/livro.css">
 {"".join(f'<link rel="stylesheet" href="{base}css/{c}.css">' + chr(10) for c in css)}</head>
 <body{attrs}>
@@ -92,20 +93,24 @@ for i, c in enumerate(caps):
 </div>
 <nav class="passo" aria-label="Capítulos">{f'<a href="{ant["cod"]}.html">← Capítulo {ant["rom"]}</a>' if ant else '<span></span>'}{f'<a href="{prox["cod"]}.html">{"Capítulo " + prox["rom"] if prox["cod"][0] == c["cod"][0] else PARTES[prox["cod"][0]][0]} →</a>' if prox else '<a href="../">Fim · Voltar ao início</a>'}</nav></main>'''
     js = (['costa'] if c['cod'] == '1-14' else []) + (['labs'] if c['cod'] in LABS else []) + ['ler']
-    open(f'ler/{c["cod"]}.html', 'w', encoding='utf-8').write(pagina(f'{nome(c)} · A Ilha Misteriosa', puro(c['sum'])[:250], h, '../', ['ler'], f' data-cap="{c["cod"]}" data-nome="{nome(c)}"', js, f'ler/{c["cod"]}.html'))
+    open(f'ler/{c["cod"]}.html', 'w', encoding='utf-8').write(pagina(f'{nome(c)} · A Ilha Misteriosa', puro(c['sum'])[:250], h, '../', ['ler'], f' data-cap="{c["cod"]}" data-nome="{nome(c)}"', js, f'ler/{c["cod"]}.html', par=(f'ler/{c["cod"]}.html', f'en/read/{c["cod"]}.html')))
 s = ''
 for k, (a, b) in PARTES.items():
     s += f'<h2>{a}<br>{b}</h2><ol>' + ''.join(f'<li data-lido="{c["cod"]}"><a href="{c["cod"]}.html"><b>{c["rom"]}</b><span>{inline(" — ".join(c["sum"].split(" — ")[:3]))}</span></a></li>' for c in caps if c['cod'][0] == k) + '</ol>'
 open('ler/index.html', 'w', encoding='utf-8').write(pagina('Ler A Ilha Misteriosa, de Júlio Verne', 'O romance completo em português, em 62 capítulos, com as gravuras de Jules Férat.', f'''{tema}<header class="barra"><a href="../">← Início</a><span class="onde">A Ilha Misteriosa</span>{botoes}<div class="progresso"></div></header>
 <main class="sumario"><p class="parte">Júlio Verne</p><h1>A Ilha Misteriosa</h1><p id="continuar" hidden style="text-align:center"><a class="btn cheio" href="#"></a></p>{s}
-<p style="font-size:.85em;margin-top:3em;text-align:center">Tradução do francês feita pelo Claude Opus 5.6, da Anthropic, sob a direção de Marcelo Rovai.<br>Gravuras de Jules Férat, gravadas por Barbant.</p></main>''', '../', ['ler'], js=['ler'], caminho='ler/'))
+<p style="font-size:.85em;margin-top:3em;text-align:center">Tradução do francês feita pelo Claude Opus 5.6, da Anthropic, sob a direção de Marcelo Rovai.<br>Gravuras de Jules Férat, gravadas por Barbant.</p></main>''', '../', ['ler'], js=['ler'], caminho='ler/', par=('ler/', 'en/read/')))
 
 # ---------- páginas escritas à mão ----------
-for f, css, js, base in (('index', ['casa'], ['ler'], ''), ('mapa/index', ['casa', 'mapa'], ['mapa'], '../'), ('laboratorio/index', ['casa'], ['costa', 'labs'], '../')):
-    t = open(f'fonte/paginas/{f.split("/")[0]}.html', encoding='utf-8').read(); tit, desc, h = t.split('\n', 2)
-    h = h.replace('{{YT}}', YT)
-    if 'mapa' in f: h = h.replace('{{CAPS}}', ''.join(f'<option value="{c["cod"]}">{c["cod"][0]}ª parte, cap. {c["rom"]}</option>' for c in caps))
-    open(f'{f}.html', 'w', encoding='utf-8').write(pagina(tit, desc, h, base, css, js=js, caminho=f.replace('index', '')))
+import ingles, leitor_en
+ingles.traduz('ler', ingles.LER); leitor_en.monta(globals()); ingles.traduz('labs', ingles.LABS); ingles.traduz('mapa', ingles.MAPA)
+for pg, css, js, pt, en in (('index', ['casa'], ['ler'], '', 'en/'), ('mapa', ['casa', 'mapa'], ['mapa'], 'mapa/', 'en/map/'), ('laboratorio', ['casa'], ['costa', 'labs'], 'laboratorio/', 'en/laboratory/')):
+    for lang, dest in (('pt-BR', pt), ('en', en)):
+        E = lang == 'en'; tit, desc, h = open(f'fonte/paginas/{pg}{".en" if E else ""}.html', encoding='utf-8').read().split('\n', 2)
+        h = h.replace('{{YT}}', YT).replace('{{CAPS}}', ''.join(f'<option value="{c["cod"]}">' + (f'Part {c["cod"][0]}, ch. {c["rom"]}' if E else f'{c["cod"][0]}ª parte, cap. {c["rom"]}') + '</option>' for c in caps))
+        scripts = [j + '.en' if j in ('labs', 'mapa') else j for j in js if j != 'ler'] if E else js
+        if dest: os.makedirs(dest, exist_ok=True)
+        open(f'{dest}index.html', 'w', encoding='utf-8').write(pagina(tit, desc, h, '../' * dest.count('/'), css, js=scripts, caminho=dest, lang=lang, par=(pt, en)))
 faltam = [n for n in FILME if 'ferat' + n not in usadas]; assert not faltam, faltam
 print('site:', len(caps), 'capítulos,', len(usadas), 'imagens')
 if '--livros' not in sys.argv: sys.exit()
@@ -126,6 +131,12 @@ g = gravura('ferat002', 1120)
 desenha(1600, 2400, 800, [('JÚLIO VERNE', 270, 'Georgia', 78, '#d9c08a'), ('A ILHA', 470, 'Georgia Bold', 180, '#f6ecd2'), ('MISTERIOSA', 670, 'Georgia Bold', 180, '#f6ecd2'), ('com as gravuras de Jules Férat', 2060, 'Georgia Italic', 58, '#d9c08a'), ('Edição em português', 2160, 'Georgia', 46, '#d9c08a')], g, 240, 870, 60).save('img/capa.jpg', quality=88)
 g = gravura('ferat002', 560)
 desenha(1200, 630, 300, [('JÚLIO VERNE', 120, 'Georgia', 36, '#d9c08a'), ('A ILHA', 230, 'Georgia Bold', 84, '#f6ecd2'), ('MISTERIOSA', 325, 'Georgia Bold', 76, '#f6ecd2'), ('livro interativo', 430, 'Georgia Italic', 44, '#f0b64a'), ('em português', 490, 'Georgia Italic', 34, '#d9c08a')], g, 605, 50).save('img/social.jpg', quality=86)
+g = gravura('ferat002', 1120)
+desenha(1600, 2400, 800, [('JULES VERNE', 270, 'Georgia', 78, '#d9c08a'), ('THE MYSTERIOUS', 470, 'Georgia Bold', 138, '#f6ecd2'), ('ISLAND', 670, 'Georgia Bold', 200, '#f6ecd2'), ('with the engravings of Jules Férat', 2060, 'Georgia Italic', 58, '#d9c08a')], g, 240, 870, 60).save('img/cover-en.jpg', quality=88)
+g = gravura('ferat002', 560); T = [('JULES VERNE', 120, 'Georgia', 36, '#d9c08a'), ('THE MYSTERIOUS', 230, 'Georgia Bold', 57, '#f6ecd2'), ('ISLAND', 325, 'Georgia Bold', 92, '#f6ecd2')]
+desenha(1200, 630, 300, T + [('interactive edition', 450, 'Georgia Italic', 44, '#f0b64a')], g, 605, 50).save('img/social-en.jpg', quality=86)
+g = gravura('ferat002', 640)
+desenha(1280, 720, 300, [(t, y + 40, f, z, c) for t, y, f, z, c in T] + [('THE WHOLE BOOK', 480, 'Georgia Bold', 44, '#f0b64a'), ('in 20 minutes', 545, 'Georgia Italic', 42, '#f6ecd2')], g, 605, 50).save('img/film-en.jpg', quality=86)
 ic = Image.new('RGB', (128, 128), '#1f3329'); ImageDraw.Draw(ic).text((64, 66), 'I', font=F('Georgia Bold', 100), fill='#ecd196', anchor='mm'); ic.save('img/icone.png')
 
 CRED = ('<p>Júlio Verne, <i>L’Île mystérieuse</i>, 1874. Traduzido do francês pelo Claude Opus 5.6, da Anthropic, sob a direção de Marcelo Rovai.</p><p>Texto francês: Wikisource. Gravuras de Jules Férat, gravadas por Barbant: Wikimedia Commons, domínio público.</p>'
