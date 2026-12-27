@@ -1,0 +1,29 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+:root{--mata:#16241d;--mata2:#22382d;--mata3:#2f4c3d;--ouro:#d2ab62;--ouro2:#ecd196;--papel:#f3ead4;--papel2:#e7dabb;--tinta:#241911;--sepia:#6b431c;--brasa:#a8431b;--claro:#e9e2cf;--suave:#a9b5a6;
+ --fundo:#e2d5b6;--folha:#f7f0df;--texto:#2a2018;--titulo:#6b431c;--linha:rgba(80,50,20,.25);--link:#8a3a14}
+[data-tema=noite]{--fundo:#0f1713;--folha:#17211b;--texto:#d9d2c0;--titulo:#e0bd78;--linha:rgba(220,190,130,.22);--link:#ecc583}
+*{box-sizing:border-box}
+h1,h2,h3{font-family:'Cinzel',Georgia,serif;font-weight:500;letter-spacing:.05em}
+button,select,input{font:inherit}
+:focus-visible{outline:3px solid #e8963c;outline-offset:2px}
+.btn{display:inline-block;text-wrap:balance;text-align:center;font-family:'Cinzel',Georgia,serif;font-size:.82rem;letter-spacing:.08em;text-decoration:none;padding:.72em 1.25em;border-radius:3px;border:1px solid var(--ouro);color:var(--ouro2);background:transparent;cursor:pointer}
+.btn:hover{background:rgba(210,171,98,.14)}
+.btn.cheio{background:var(--ouro);color:#1b140a;font-weight:700}.btn.cheio:hover{background:var(--ouro2)}
+
+/* laboratório: sempre em papel, dentro do capítulo ou na página própria */
+.lab{background:var(--papel);color:var(--tinta);border:1px solid #b79a63;box-shadow:inset 0 0 0 4px var(--papel),inset 0 0 0 5px #cdb27c;border-radius:4px;padding:22px 22px 18px;margin:2em 0;font-size:1rem;line-height:1.45;text-align:left;hyphens:manual;-webkit-hyphens:manual}
+.lab p{text-indent:0!important;text-align:left!important;margin:.4em 0 .8em!important}
+.lab h3{margin:0 0 .2em;color:var(--sepia);font-size:1.12rem;text-align:left}
+.lab svg{display:block;width:100%;height:auto;font-family:Georgia,serif}
+.lab label{display:block;margin:.7em 0 .1em}
+.lab input[type=range]{width:100%;height:30px;accent-color:var(--brasa);margin:0}
+.lab output,.lab .conta{font-variant-numeric:lining-nums tabular-nums}
+.lab .conta{background:var(--papel2);border-radius:3px;padding:.6em .9em;margin:.8em 0;font-size:1.05rem}
+.lab .certo{color:#2c6137;font-weight:700}
+.lab .linha{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.lab .linha input[type=text]{flex:1 1 170px;min-width:0;padding:.55em .7em;border:1px solid #a88c56;border-radius:3px;background:#fffaf0;color:var(--tinta);text-transform:uppercase}
+.lab button{font-family:Georgia,serif;padding:.55em 1em;border:1px solid var(--sepia);background:#fffaf0;color:var(--sepia);border-radius:3px;cursor:pointer}
+.lab button.forte{background:var(--sepia);color:#fff7e4}.lab button:disabled{opacity:.45;cursor:default}
+.lab .nota{font-size:.9rem;color:#5d4a34;margin-bottom:0!important}
+.lab b{font-weight:700}
+@media(max-width:600px){.lab{padding:18px 15px 14px}}
