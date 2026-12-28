@@ -50,3 +50,6 @@ dialog img{display:block;width:max(100vw,1300px);height:auto;margin:auto}.fechar
 .livros.quatro{grid-template-columns:repeat(4,1fr)}
 @media(max-width:820px){.livros.quatro{grid-template-columns:1fr}}
 @media(min-width:821px) and (max-width:1000px){.livros.quatro{grid-template-columns:1fr 1fr}}
+.livros.cinco{grid-template-columns:repeat(5,1fr);gap:22px}
+@media(max-width:820px){.livros.cinco{grid-template-columns:1fr}}
+@media(min-width:821px) and (max-width:1000px){.livros.cinco{grid-template-columns:1fr 1fr}}
